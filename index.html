@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400..800&display=swap">
   <link rel="preload" href="static/fonts/chillax-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/style.css?v=20261117d">
+  <link rel="stylesheet" href="static/style.css?v=20261128a">
   <link rel="preload" href="static/data/land-110m.json" as="fetch" crossorigin>
   <!-- page variants, to compare: ?withbeam shows the LiGHT beam (withbeam/), ?chillax the beam with its text in the Meditron logo's font, like the name (chillax/), ?ivy the name in Ivy Presto (ivy/), ?manrope the name in Manrope (manrope/), ?w400 sets every title at weight 400 (400/); links within the site keep them -->
   <script>
@@ -122,11 +122,14 @@
             <p class="story-ctl"><button type="button" id="story-play">Pause</button></p>
           </div>
           <div class="story-card" id="story-card" aria-hidden="true" hidden></div>
-          <!-- the last stop: this card rests in the Indian Ocean, with the sites lit around it; under its text, the MOOVE logo (shiny) links to jointhemoove.org -->
+          <!-- the last stop: this card rests in the Indian Ocean, with the sites lit around it: "Tested with" and the MOOVE logo (shiny, links to jointhemoove.org) over the heading; the longer text opens on demand -->
           <div class="ocean-card" id="ocean-card">
+            <a class="moove-cta" href="https://jointhemoove.org/" target="_blank" rel="noopener"><span class="moove-cta-label">Tested with</span><span class="moove-logo" role="img" aria-label="MOOVE"></span></a>
             <h2>Clinical experts evaluate AI against real-world local contexts.</h2>
-            <p>Clinicians contribute realistic scenarios from their daily practice and evaluate blinded AI responses for clinical quality, safety and contextual relevance.</p>
-            <a class="moove-cta" href="https://jointhemoove.org/" target="_blank" rel="noopener"><span class="moove-logo" role="img" aria-label="MOOVE"></span><span class="moove-cta-label">Explore MOOVE <span aria-hidden="true">→</span></span></a>
+            <details class="moove-more">
+              <summary>How it works</summary>
+              <p>Clinicians contribute realistic scenarios from their daily practice and evaluate blinded AI responses for clinical quality, safety and contextual relevance. <a href="https://jointhemoove.org/" target="_blank" rel="noopener">Explore MOOVE <span aria-hidden="true">→</span></a></p>
+            </details>
           </div>
         </div>
       </section>
@@ -164,11 +167,35 @@
       </ol>
     </section>
 
+    <!-- the chat as a band, between the timeline and the latest project; the greeting is page text, not part of the conversation sent to the model -->
+    <section id="chat" class="chat-section" aria-labelledby="chat-title">
+      <h2 id="chat-title">Talk to Meditron</h2>
+      <div class="chat-wrap">
+        <p class="chat-model" id="chat-model" hidden></p>
+        <div class="chat-log" id="chat-log" aria-live="polite">
+          <div class="msg-row"><span class="cube chat-cube" aria-hidden="true"><img src="static/img/cube.png" alt=""></span><div class="msg bot"><p>Hello, I'm Meditron, an open medical AI model. Ask me a medical question.</p><p>I'm a research model, not a doctor: I can be wrong, and I know nothing about you beyond what you type.</p></div></div>
+        </div>
+        <div class="chat-suggest" id="chat-suggest">
+          <button type="button">A 2-year-old has sunken eyes and drinks eagerly. How should a health post manage this?</button>
+          <button type="button">What should I ask a farmer with pneumonia before choosing an antibiotic?</button>
+          <button type="button">When does a sore throat in a child need antibiotics?</button>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <label class="sr" for="chat-input">Your question</label>
+          <textarea id="chat-input" rows="2" placeholder="Ask Meditron a question"></textarea>
+          <button type="submit" class="send" id="chat-send">Send</button>
+        </form>
+        <p class="chat-disclaimer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Meditron can be wrong. It is a research model, not a doctor. Use with care.</p>
+        <p class="chat-status" id="chat-status" role="status"></p>
+      </div>
+    </section>
+
     <!-- the commitments: a heading, a line, the evidence and a linked thumbnail; each comes in as the scroll reaches it, and the beam lights each as it types its name (app.js); the table and the chart are the MeditronFO page's -->
     <section id="meditronfo" class="feature-section commitment" aria-labelledby="meditronfo-title">
       <div class="feature-wrap">
         <h2 id="meditronfo-title">Meet our latest project</h2>
         <p>MeditronFO is the first fully-open pipeline for creating medical LLMs. On HealthBench, Apertus-70B-MeditronFO reaches 49.3%, up from 39.4% for its base; MedGemma-27B reaches 54.8%.</p>
+        <a class="feature-thumb" href="meditronfo/"><img src="static/img/meditronfo-thumb.jpg?v=10" alt="" width="1920" height="906" loading="lazy"><span class="feature-body"><strong>MeditronFO: An Auditable Pipeline for Clinical LLMs</strong><span>The models, their data, the results and the paper.</span><small>Project page</small></span></a>
         <figure class="m-fig feature-fig">
           <div class="m-card">
             <div class="m-card-head"><h4>HealthBench full</h4><span>Score vs model size</span></div>
@@ -183,7 +210,6 @@
           </div>
           <figcaption>5,000 conversations graded by Gemma-4-31B against physician-written rubrics. Arrows go from each base to its MeditronFO finetune; bars are 95% intervals.</figcaption>
         </figure>
-        <a class="feature-thumb" href="meditronfo/"><img src="static/img/meditronfo-thumb.jpg?v=10" alt="" width="1920" height="906" loading="lazy"><span class="feature-body"><strong>MeditronFO: An Auditable Pipeline for Clinical LLMs</strong><span>The models, their data, the results and the paper.</span><small>Project page</small></span></a>
       </div>
     </section>
 
@@ -212,28 +238,6 @@
 
     
 
-    <!-- the chat as a band, right under the three commitments; the greeting is page text, not part of the conversation sent to the model -->
-    <section id="chat" class="chat-section" aria-labelledby="chat-title">
-      <h2 id="chat-title">Talk to Meditron</h2>
-      <div class="chat-wrap">
-        <p class="chat-model" id="chat-model" hidden></p>
-        <div class="chat-log" id="chat-log" aria-live="polite">
-          <div class="msg-row"><span class="cube chat-cube" aria-hidden="true"><img src="static/img/cube.png" alt=""></span><div class="msg bot"><p>Hello, I'm Meditron, an open medical AI model. Ask me a medical question.</p><p>I'm a research model, not a doctor: I can be wrong, and I know nothing about you beyond what you type.</p></div></div>
-        </div>
-        <div class="chat-suggest" id="chat-suggest">
-          <button type="button">A 2-year-old has sunken eyes and drinks eagerly. How should a health post manage this?</button>
-          <button type="button">What should I ask a farmer with pneumonia before choosing an antibiotic?</button>
-          <button type="button">When does a sore throat in a child need antibiotics?</button>
-        </div>
-        <form class="chat-form" id="chat-form">
-          <label class="sr" for="chat-input">Your question</label>
-          <textarea id="chat-input" rows="2" placeholder="Ask Meditron a question"></textarea>
-          <button type="submit" class="send" id="chat-send">Send</button>
-        </form>
-        <p class="chat-disclaimer"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Meditron can be wrong. It is a research model, not a doctor. Use with care.</p>
-        <p class="chat-status" id="chat-status" role="status"></p>
-      </div>
-    </section>
 
     
 
@@ -519,6 +523,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.7/marked.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js"></script>
   <script src="static/charts.js?v=20261117c"></script>
-  <script src="static/app.js?v=20261117d"></script>
+  <script src="static/app.js?v=20261128a"></script>
 </body>
 </html>

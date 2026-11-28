@@ -179,12 +179,12 @@ button { font: inherit; color: inherit; }
 /* ---------- hero: the cube, the name, then the globe rising from under the fold ---------- */
 .hero {
   /* clipped sideways only; --gs: the globe's size */
-  position: relative; overflow-x: clip; padding-bottom: 3.5rem; --gs: min(96svh, 96vw, 70rem);
+  position: relative; overflow-x: clip; padding-bottom: 3.5rem; --gs: min(96svh, 96vw, 70rem); --sink: 7svh;   /* --sink: how far under the fold the globe's middle starts (app.js) */
 }
 /* on landing the globe's middle is level with the bottom of the screen (app.js); the name, the line and the buttons
    sit in the middle of the room above it */
 .hero-center {
-  display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--gs) / 2 - 4rem);
+  display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--gs) / 2 - 4rem + var(--sink));
   text-align: center; padding: 0 16px clamp(1.25rem, 4vh, 2.75rem);
 }
 /* the Meditron cube beside the name, in capitals in the font of the Meditron logo (static/img/meditron-logo.png), a little tighter */
@@ -247,25 +247,28 @@ button { font: inherit; color: inherit; }
 .story-card .sites i { font-style: normal; }
 .story-card .sites i:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
 .story-card.open .sites { display: grid; }
-/* the text, and MOOVE under it as a card like the page's other links (.feature-thumb) */
+/* "Tested with" and MOOVE's logo, the heading, and the longer text behind "How it works" */
 .ocean-card {
-  position: absolute; z-index: 4; left: 0; top: 0; width: min(30rem, 100% - 32px); visibility: hidden;
+  position: absolute; z-index: 4; left: 0; top: 0; width: min(25rem, 100% - 32px); visibility: hidden;
   background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px;
   padding: 1.1rem 1.2rem 1.2rem; box-shadow: 0 10px 28px rgb(9 18 40 / 0.35);
 }
-.ocean-card h2 { font-size: var(--t-lg); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
-.ocean-card p { font-size: var(--t-dense); line-height: 1.5; margin: 0; }
+.ocean-card h2 { font-size: var(--t-md); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin: 0.7rem 0 0; }
+.ocean-card p { font-size: var(--t-dense); line-height: 1.5; margin: 0.4rem 0 0; }
+.ocean-card p a { font-weight: 700; color: var(--blue); white-space: nowrap; }
+.moove-more { margin-top: 0.6rem; }
+.moove-more summary { width: fit-content; font-size: var(--t-sm); font-weight: 700; color: var(--blue); cursor: pointer; }
+.moove-more summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* MOOVE's logo as the call to action: the logo is a mask over a gradient, and a glint sweeps across it (faster on hover) */
-.moove-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; margin-top: 1.1rem; color: var(--ink); text-decoration: none; }
+.moove-cta { display: flex; align-items: center; gap: 0.6rem; width: fit-content; color: var(--ink); text-decoration: none; }
 .moove-logo {
-  display: block; width: min(15rem, 100%); aspect-ratio: 1146.99 / 187.89;
+  display: block; width: min(11rem, 60vw); aspect-ratio: 1146.99 / 187.89;
   background: linear-gradient(105deg, var(--ink) 0 40%, var(--sky) 46%, #fff 50%, var(--sky) 54%, var(--ink) 60% 100%) 100% 0 / 300% 100%;
   -webkit-mask: url(img/moove-logo.svg) left center / contain no-repeat; mask: url(img/moove-logo.svg) left center / contain no-repeat;
   animation: moove-glint 4.5s ease-in-out infinite; transition: transform 0.2s ease;
 }
-.moove-cta-label { font-size: var(--t-sm); font-weight: 700; color: var(--blue); }
+.moove-cta-label { font-size: var(--t-sm); font-weight: 700; color: var(--muted); white-space: nowrap; }
 .moove-cta:hover .moove-logo, .moove-cta:focus-visible .moove-logo { animation-duration: 1.4s; transform: translateY(-1px); }
-.moove-cta:hover .moove-cta-label, .moove-cta:focus-visible .moove-cta-label { text-decoration: underline; text-underline-offset: 3px; }
 @keyframes moove-glint { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .moove-logo { animation: none; } }
 /* no room beside the globe: the rail folds to a line and a bar over it */

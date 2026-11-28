@@ -316,15 +316,16 @@ const SITES = [
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
 
-  play.addEventListener('click', () => {
+  function toggle() {
     goal = null;
     opened = -1;
     if (T >= END - 0.01) { T = 0; wanted = true; }
     else wanted = !wanted;
-  });
+  }
+  play.addEventListener('click', toggle);
 
   // the globe also turns by hand: a sideways drag runs the story, to the right to go back
-  let dragX = null;
+  let dragX = null, downX = null;
   canvas.addEventListener('pointermove', (e) => {
     if (dragX === null) { hover(siteAt(e)); return; }
     T = Math.max(0, Math.min(END, T + (dragX - e.clientX) / 110));
@@ -332,10 +333,15 @@ const SITES = [
   });
   canvas.addEventListener('pointerdown', (e) => {
     hover(siteAt(e));
+    downX = e.button === 0 && !hovered ? e.clientX : null;
     if (!reduceMotion && e.button === 0) { goal = null; opened = -1; dragX = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); }
   });
   const dragEnd = () => { dragX = null; canvas.classList.remove('dragging'); };
-  canvas.addEventListener('pointerup', dragEnd);
+  // a click that did not move the globe (and was not on a site) plays and pauses the story, like the button
+  canvas.addEventListener('pointerup', (e) => {
+    if (!reduceMotion && downX !== null && Math.abs(e.clientX - downX) < 6) toggle();
+    downX = null; dragEnd();
+  });
   canvas.addEventListener('pointercancel', dragEnd);
   canvas.addEventListener('pointerleave', () => hover(null));
 
@@ -348,11 +354,13 @@ const SITES = [
   let drop = 0;
   function lift() {
     const r = stage.getBoundingClientRect(), top0 = r.top + scrollY, mid = parseFloat(getComputedStyle(canvas).top);
-    drop = (innerHeight - top0 - mid) * clamp(r.top / top0);
+    const sink = innerHeight * 0.07;   // .hero --sink: 7svh
+    drop = (innerHeight + sink - top0 - mid) * clamp(r.top / top0);
     canvas.style.setProperty('--drop', `${drop.toFixed(1)}px`);
     if (reduceMotion) placeCards(showing());   // no clock to redraw them: the cards follow the globe from here
   }
   addEventListener('scroll', lift, { passive: true });
+  ocean.querySelector('details')?.addEventListener('toggle', () => placeCards(showing()));
   readColors(); resize(); lift(); draw();
   addEventListener('resize', () => { resize(); lift(); draw(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); draw(); });
