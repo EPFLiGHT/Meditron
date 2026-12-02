@@ -125,7 +125,7 @@
 .m-limits strong { display: block; }
 .m-cards { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 .m-cards li.wide { grid-column: span 3; }
-@media (min-width: 761px) { .m-cards li.wide { grid-column: span 1; } .m-cards li.wide + li.wide { grid-column: span 2; } }
+@media (min-width: 761px) { .m-cards li.wide { grid-column: span 1; } .m-cards li.wide + li.wide { grid-column: span 3; } }
 .m-cards a {
   display: block; height: 100%; padding: 0.9rem 1rem; border: 1.5px solid var(--rule); border-radius: 10px;
   text-decoration: none; color: var(--ink); background: var(--folder);
